@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f5">
+<title>A Little Surprise for You — 2027</title>
+
+<style>
+:root {
+  --cream: #fffaf6;
+  --blush: #fbe5e8;
+  --pink: #e9aab8;
+  --rose: #c66f86;
+  --deep: #713e50;
+  --ink: #563b45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(246,205,214,.55), transparent 32%),
+    radial-gradient(ellipse at 92% 86%, rgba(244,218,210,.65), transparent 30%),
+    linear-gradient(135deg, #fffaf6, #fff2f3 55%, #fff9f4);
+  overflow-x: hidden;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 18px 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  font: 600 10px Arial, sans-serif;
+  color: var(--rose);
+  margin-bottom: 18px;
+}
+
+.card {
+  width: min(100%, 720px);
+  min-height: 490px;
+  padding: clamp(30px, 6vw, 62px) clamp(24px, 7vw, 72px) 34px;
+  background: rgba(255,253,250,.9);
+  border: 1px solid white;
+  border-radius: 9px 9px 28px 9px;
+  box-shadow: 0 24px 70px rgba(126,72,91,.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg,#f4d3d9,#d98fa2,#f2d9d1);
+}
+
+.page {
+  display: none;
+  animation: enter .55s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: var(--deep);
+  font-size: clamp(2.25rem,7vw,3.65rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  margin: 0 0 24px;
+}
+
+h1.script {
+  font-style: italic;
+}
+
+/* WELCOME PAGE DESIGN */
+
+.welcome {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.welcome h1 {
+  font-size: clamp(3.5rem,11vw,5.6rem);
+  margin: 0 0 16px;
+}
+
+.welcome-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #b8798b;
+  font: 600 9px Arial,sans-serif;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.welcome-kicker::before,
+.welcome-kicker::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #dfb0bb;
+}
+
+.hello-heart {
+  color: #d98fa2;
+  font-size: 25px;
+  margin-bottom: 12px;
+  animation: heartbeat 2.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+.welcome-rule {
+  width: 78px;
+  height: 1px;
+  margin: 0 auto 25px;
+  background: linear-gradient(90deg,transparent,#d99aaa,transparent);
+  position: relative;
+}
+
+.welcome-rule::after {
+  content: "✧";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-55%);
+  padding: 0 9px;
+  color: #d18a9c;
+  background: #fffdfa;
+}
+
+.welcome p {
+  max-width: 410px;
+  margin: 0 auto 17px;
+  font-size: clamp(1.02rem,2.2vw,1.16rem);
+  line-height: 1.85;
+}
+
+.welcome-sub {
+  color: #a77c88;
+  font-size: .92rem !important;
+  font-style: italic;
+  margin-top: 24px !important;
+}
+
+.corner-heart {
+  position: absolute;
+  color: rgba(205,130,150,.38);
+  font-size: 19px;
+}
+
+.corner-heart.left {
+  left: 8%;
+  top: 18%;
+  transform: rotate(-18deg);
+}
+
+.corner-heart.right {
+  right: 8%;
+  bottom: 18%;
+  transform: rotate(16deg);
+}
+
+/* OTHER PAGES */
+
+.rule {
+  width: 44px;
+  height: 1px;
+  background: #d99aaa;
+  margin-bottom: 28px;
+}
+
+p {
+  font-size: clamp(1rem,2.1vw,1.12rem);
+  line-height: 1.85;
+  margin: 0 0 17px;
+  color: #674b55;
+}
+
+.signoff {
+  color: var(--rose);
+  font-style: italic;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  width: min(100%,720px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 3px 0;
+  gap: 14px;
+}
+
+button {
+  border: 1px solid rgba(185,111,132,.34);
+  border-radius: 999px;
+  background: rgba(255,250,248,.82);
+  color: var(--deep);
+  padding: 12px 22px;
+  font: 600 11px Arial,sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .25s ease;
+  min-width: 116px;
+}
+
+button:hover {
+  background: #f6e0e5;
+  border-color: #d99aaa;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.next {
+  background: var(--deep);
+  color: #fff8f6;
+  border-color: var(--deep);
+}
+
+.next:hover {
+  background: #8c5267;
+}
+
+.nav-note {
+  font: 10px Arial,sans-serif;
+  color: #b18b96;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+/* FINAL PAGE BOUQUET */
+
+.last-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(145px,205px);
+  gap: 20px;
+  align-items: center;
+}
+
+.bouquet-wrap {
+  opacity: 0;
+  transform: translateY(18px) scale(.88);
+  transform-origin: center bottom;
+}
+
+.page.active .bouquet-wrap {
+  animation: bloom 1.2s .25s ease forwards;
+}
+
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(.72) rotate(-5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.04) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bouquet {
+  width: 100%;
+  max-width: 205px;
+  display: block;
+  filter: drop-shadow(0 12px 12px rgba(120,65,82,.12));
+}
+
+.bouquet-caption {
+  text-align: center;
+  font-style: italic;
+  color: #b46f83;
+  font-size: .9rem;
+  margin-top: 5px;
+}
+
+.footer {
+  margin-top: 18px;
+  font: 10px Arial,sans-serif;
+  letter-spacing: .12em;
+  color: #b99aa3;
+  text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width:560px) {
+  .shell {
+    justify-content: flex-start;
+    padding: 28px 14px 20px;
+  }
+
+  .eyebrow {
+    margin: 8px 0 14px;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 40px 24px 30px;
+  }
+
+  .navigation {
+    padding-top: 17px;
+  }
+
+  button {
+    min-width: 104px;
+    padding: 12px 15px;
+  }
+
+  .nav-note {
+    display: none;
+  }
+
+  .last-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bouquet-wrap {
+    width: 150px;
+    margin: 2px auto 0;
+  }
+
+  p {
+    line-height: 1.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="shell">
+
+  <div class="eyebrow">
+    A little something, made with love
+  </div>
+
+  <section class="card" aria-live="polite">
+
+    <!-- PAGE 1: WELCOME -->
+
+    <article class="page welcome active" data-page="0">
+
+      <span class="corner-heart left">♡</span>
+      <span class="corner-heart right">♡</span>
+
+      <div class="welcome-kicker">
+        A little new year surprise
+      </div>
+
+      <div class="hello-heart">♡</div>
+
+      <h1 class="script">Hi Baby</h1>
+
+      <div class="welcome-rule"></div>
+
+      <p>
+        I made this little website just for you.
+      </p>
+
+      <p>
+        I hope this surprise brings a smile to your face
+        as we welcome another year together.
+      </p>
+
+      <p class="welcome-sub">
+        take a little moment, this is all for you ♡
+      </p>
+
+    </article>
+
+
+    <!-- PAGE 2: LETTER -->
+
+    <article class="page" data-page="1">
+
+      <h1>A Letter for You</h1>
+      <div class="rule"></div>
+
+      <p>
+        Hi my baby, I know na hindi mo ako nakilala
+        na ganito pero I have a short message for you
+        before this year ends 😛
+      </p>
+
+      <p>
+        Thank you for being you. I appreciate your kindness,
+        your patience, and the way you make me feel loved.
+        I’m super grateful to have you in my life.
+      </p>
+
+      <p>
+        I hope you know how much I love you because you are
+        one of the best person that God gave to me. I want
+        to thank you for being one of the reasons I kept
+        going through difficult days. I want you to know
+        how much your presence means to me, and how
+        comforting it is to have you by my side when
+        everything feels heavy.
+      </p>
+
+      <p>
+        I don’t need you to be perfect around me all the
+        time, I just want you to be yourself. I can’t
+        promise that everything will be always easy, but
+        I can promise to keep choosing and loving you
+        through the good and bad days. I want to make
+        more memories with you and experience many things
+        together. I hope we continue to choose each other everyday.
+      </p>
+
+      <p class="signoff">
+        I love you so much babyyy 💗💙
+      </p>
+
+    </article>
+
+
+    <!-- PAGE 3: WISHES -->
+
+    <article class="page" data-page="2">
+
+      <h1>Wishes for You</h1>
+      <div class="rule"></div>
+
+      <p>
+        As we welcome another year, I want you to know
+        that I genuinely wish nothing but the best for you.
+      </p>
+
+      <p>
+        I hope 2027 brings you happiness, peace, and
+        countless reasons to smile. I hope you achieve
+        the things you've been working hard for, and may
+        all your dreams slowly turn into reality. Whenever
+        things get difficult, I hope you remember how
+        strong and capable you are.
+      </p>
+
+      <p>
+        I hope you never feel like you have to figure
+        everything out all at once. Take your time, enjoy
+        the little things, and don't be too hard on yourself.
+        You deserve to experience beautiful things, and
+        I hope this year gives you plenty of them.
+      </p>
+
+    </article>
+
+
+    <!-- PAGE 4: FINAL MESSAGE AND BOUQUET -->
+
+    <article class="page" data-page="3">
+
+      <h1>One Last Thing</h1>
+      <div class="rule"></div>
+
+      <div class="last-layout">
+
+        <div>
+
+          <p>
+            And before this little surprise ends, I just
+            want to say one more thing.
+          </p>
+
+          <p>
+            I know 2027 will bring a lot of changes for us,
+            especially as we start our college journey.
+            Things might get busy, and we’ll have our own
+            challenges to face, but I hope we still find
+            time for each other.
+          </p>
+
+          <p>
+            I want to see you grow, reach your dreams,
+            and experience all the good things life has
+            to offer. And hopefully, I get to be part
+            of those moments too.
+          </p>
+
+          <p>Love na love kita 😛</p>
+
+          <p class="signoff">
+            Happy New Year, babyyy! I love you so much. 💗💙
+          </p>
+
+        </div>
+
+
+        <!-- ORIGINAL PINK BOUQUET ILLUSTRATION -->
+
+        <div class="bouquet-wrap">
+
+          <svg class="bouquet" viewBox="0 0 220 270"
+               role="img" aria-label="Pink rose bouquet">
+
+            <defs>
+              <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#f7dce0"/>
+                <stop offset="1" stop-color="#d99aaa"/>
+              </linearGradient>
+
+              <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#f9cbd5"/>
+                <stop offset="1" stop-color="#d97891"/>
+              </linearGradient>
+
+              <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#91a58a"/>
+                <stop offset="1" stop-color="#526f5b"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Stems -->
+            <g fill="none" stroke="#66816a"
+               stroke-width="3" stroke-linecap="round">
+              <path d="M105 130 Q95 183 111 232"/>
+              <path d="M87 121 Q82 178 105 232"/>
+              <path d="M130 121 Q132 176 116 232"/>
+              <path d="M65 130 Q86 181 108 233"/>
+              <path d="M151 132 Q128 184 117 232"/>
+            </g>
+
+            <!-- Leaves -->
+            <g fill="url(#leaf)">
+              <path d="M91 174 Q55 145 49 166 Q66 188 91 174Z"/>
+              <path d="M126 179 Q161 145 169 165 Q151 190 126 179Z"/>
+              <path d="M99 198 Q68 178 66 196 Q82 213 99 198Z"/>
+              <path d="M119 201 Q147 177 154 193 Q139 213 119 201Z"/>
+            </g>
+
+            <!-- Bouquet wrapping -->
+            <path d="M40 132 Q110 158 180 132 L143 250 Q110 263 77 250Z"
+                  fill="url(#paper)" stroke="#d49aa8" stroke-width="1.5"/>
+
+            <path d="M40 132 L110 183 L180 132 L151 244 L110 260 L69 244Z"
+                  fill="#fff0ef" opacity=".48"/>
+
+            <path d="M40 132 Q110 151 180 132 L110 183Z"
+                  fill="#f9e8e8" stroke="#d9a6b0"/>
+
+            <path d="M78 248 Q110 224 143 248 L132 263 Q110 271 88 263Z"
+                  fill="#bd7186"/>
+
+            <!-- Pink roses -->
+            <g>
+              <g transform="translate(69 76)">
+                <circle r="27" fill="url(#petal)"/>
+                <path d="M-20 -3 Q-18 -26 2 -23 Q22 -20 18 0 Q13 18 -3 17 Q-22 15 -20 -3Z"
+                      fill="#f7b9c8"/>
+                <path d="M-13 -4 Q-9 -17 5 -14 Q16 -9 10 4 Q4 14 -7 9 Q-16 4 -13 -4Z"
+                      fill="#d96f89"/>
+                <path d="M-5 -3 Q0 -10 7 -4 Q10 2 3 7 Q-5 7 -5 -3Z"
+                      fill="#f9d6dc"/>
+              </g>
+
+              <g transform="translate(111 53)">
+                <circle r="30" fill="url(#petal)"/>
+                <path d="M-23 -3 Q-20 -27 1 -25 Q25 -22 21 3 Q17 22 -2 21 Q-24 18 -23 -3Z"
+                      fill="#f4b5c4"/>
+                <path d="M-15 -5 Q-10 -19 5 -16 Q19 -10 12 6 Q5 17 -8 11 Q-17 5 -15 -5Z"
+                      fill="#ce6b83"/>
+                <path d="M-7 -3 Q-1 -12 8 -4 Q11 5 1 9 Q-8 7 -7 -3Z"
+                      fill="#f9d4dc"/>
+              </g>
+
+              <g transform="translate(153 82)">
+                <circle r="26" fill="url(#petal)"/>
+                <path d="M-20 -2 Q-19 -23 1 -22 Q22 -18 18 3 Q13 19 -3 17 Q-22 14 -20 -2Z"
+                      fill="#f5bdca"/>
+                <path d="M-13 -3 Q-8 -16 5 -13 Q16 -7 10 5 Q3 14 -8 8 Q-15 4 -13 -3Z"
+                      fill="#d9778e"/>
+                <path d="M-5 -2 Q0 -9 7 -3 Q9 4 1 7 Q-6 6 -5 -2Z"
+                      fill="#fbe0e4"/>
+              </g>
+
+              <g transform="translate(91 113)">
+                <circle r="23" fill="#ef9fb2"/>
+                <path d="M-17 -2 Q-15 -20 2 -18 Q19 -15 15 3 Q10 17 -4 15 Q-19 12 -17 -2Z"
+                      fill="#f8c7d1"/>
+                <path d="M-9 -2 Q-4 -12 6 -8 Q13 -2 6 7 Q-3 12 -9 4Z"
+                      fill="#d56d86"/>
+              </g>
+
+              <g transform="translate(135 119)">
+                <circle r="22" fill="#e995aa"/>
+                <path d="M-17 -2 Q-14 -19 2 -17 Q18 -14 14 3 Q10 16 -4 14 Q-18 11 -17 -2Z"
+                      fill="#f8c3ce"/>
+                <path d="M-9 -2 Q-4 -11 6 -7 Q12 -1 5 7 Q-3 11 -9 4Z"
+                      fill="#cb6680"/>
+              </g>
+            </g>
+
+            <path d="M82 247 Q110 232 139 247"
+                  stroke="#fff4f2" stroke-width="2"
+                  fill="none" opacity=".8"/>
+
+          </svg>
+
+          <div class="bouquet-caption">
+            just for you, babyyy ♡
+          </div>
+
+        </div>
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- PREVIOUS AND NEXT BUTTONS -->
+
+  <nav class="navigation" aria-label="Page navigation">
+
+    <button id="previous" type="button" disabled>
+      ← Previous
+    </button>
+
+    <span class="nav-note">made with love ♡</span>
+
+    <button id="next" class="next" type="button">
+      Next →
+    </button>
+
+  </nav>
+
+  <div class="footer">
+    A NEW YEAR · A LITTLE MORE LOVE
+  </div>
+
+</main>
+
+
+<!-- JAVASCRIPT NAVIGATION -->
+
+<script>
+(() => {
+
+  const pages = Array.from(
+    document.querySelectorAll('.page')
+  );
+
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+
+  let current = 0;
+
+  function showPage(index) {
+
+    if (
+      index < 0 ||
+      index >= pages.length ||
+      index === current
+    ) return;
+
+    pages[current].classList.remove('active');
+
+    current = index;
+
+    pages[current].classList.remove('active');
+
+    // Restart entrance animation
+    void pages[current].offsetWidth;
+
+    pages[current].classList.add('active');
+
+    previous.disabled = current === 0;
+    next.disabled = current === pages.length - 1;
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+  }
+
+  previous.addEventListener('click', () => {
+    showPage(current - 1);
+  });
+
+  next.addEventListener('click', () => {
+    showPage(current + 1);
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', event => {
+
+    if (
+      event.key === 'ArrowRight' &&
+      current < pages.length - 1
+    ) {
+      showPage(current + 1);
+    }
+
+    if (
+      event.key === 'ArrowLeft' &&
+      current > 0
+    ) {
+      showPage(current - 1);
+    }
+
+  });
+
+})();
+</script>
+
+</body>
+</html>
